@@ -5,14 +5,14 @@ pipeline {
 
         stage('Checkout') {
             steps {
-                git 'https://github.com/venkatpokala594/Food-delivery-app-frontend.git'
+                git branch: 'main',
+                    url: 'https://github.com/venkatpokala594/Food-delivery-app-frontend.git'
             }
         }
 
         stage('Build') {
             steps {
                 sh '''
-                echo "Using system Node"
                 node -v
                 npm install --no-audit --no-fund
                 npm run build
